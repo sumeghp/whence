@@ -1,6 +1,9 @@
-# Whence
+<p align="center"><img src="Assets/AppIcon.png" width="128" alt="Whence icon: a quotation mark with a line beneath it"></p>
 
-**A clipboard for the Mac that remembers where things came from.**
+<h1 align="center">Whence</h1>
+
+<p align="center"><b>A clipboard for the Mac that remembers where things came from.</b></p>
+<p align="center">macOS 14+ · Apple silicon &amp; Intel · Native Swift · Stays on your Mac</p>
 
 Copy a sentence from a web page, a PDF or a document, and Whence keeps it together with its source:
 the page's title and address, or the file's name and page number. A week later you can still answer
