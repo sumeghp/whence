@@ -50,7 +50,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             i.tag = tag
             (m ?? menu).addItem(i)
         }
-        add(hotKeyTaken ? "Open Whence (⌃⌥C is used by another app)" : "Open Whence  ⌃⌥C", #selector(openPanel))
+        let recent = Store.shared.clips.prefix(8)
+        if recent.isEmpty { add("Copy some text and it appears here", nil) }
+        for clip in recent { menu.addItem(row(clip)) }
+        menu.addItem(.separator())
+        add(hotKeyTaken ? "Search All Clips… (⌃⌥C is used by another app)" : "Search All Clips…  ⌃⌥C", #selector(openPanel))
         add("Pause", #selector(pause), on: Watcher.shared.paused)
         menu.addItem(.separator())
         if !AXIsProcessTrusted() { add("Allow Accessibility…", #selector(allow)) }
@@ -67,6 +71,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         add("Clear All but Starred…", #selector(clear))
         menu.addItem(.separator())
         add("Quit Whence", #selector(quit))
+    }
+
+    /// The words, with where they came from underneath.
+    private func row(_ clip: Clip) -> NSMenuItem {
+        let i = NSMenuItem(title: Write.short(clip.text, 46), action: #selector(pasteClip(_:)), keyEquivalent: "")
+        i.target = self
+        i.representedObject = clip.id
+        let words = NSMutableAttributedString(string: (clip.starred ? "★ " : "") + i.title + "\n", attributes: [.font: NSFont.menuFont(ofSize: 13)])
+        var place = Write.short(clip.source.name, 44)
+        if let page = clip.source.page { place += ", p. \(page)" }
+        else if let host = clip.source.host, host != clip.source.name { place = Write.short(clip.source.name, 30) + " · " + host }
+        words.append(NSAttributedString(string: place, attributes: [.font: NSFont.menuFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor]))
+        i.attributedTitle = words
+        if let icon = Icons.of(clip.source.bundleID)?.copy() as? NSImage {
+            icon.size = NSSize(width: 18, height: 18)
+            i.image = icon
+        }
+        i.toolTip = String(clip.text.prefix(600)) + "\n\nClick to paste. ⌘-click adds the source. ⌥-click pastes a reference."
+        return i
+    }
+
+    @objc private func pasteClip(_ sender: NSMenuItem) {
+        guard let id = sender.representedObject as? UUID, let clip = Store.shared.clips.first(where: { $0.id == id }) else { return }
+        let keys = NSEvent.modifierFlags
+        PanelController.shared.paste(clip, as: keys.contains(.command) ? .withSource : (keys.contains(.option) ? .reference : .text))
     }
 
     @objc private func openPanel() { PanelController.shared.show() }

@@ -29,6 +29,8 @@ check(Write.out(clip("Hi", Source(app: "Notes")), as: .withSource) == "“Hi”\
 check(Write.day(Date(timeIntervalSince1970: 0), zone: TimeZone(identifier: "UTC")!) == "1 January 1970", "dates")
 check(Write.markdown([clip("a\nb", web)]).contains("> a\n> b\n\n— [EdTech in Schools](https://www.example.org/a), "), "Markdown")
 
+check(Write.short(" one\n two ", 20) == "one two" && Write.short("alpha beta gamma", 12) == "alpha beta…" && Write.short(String(repeating: "あ", count: 30), 10) == String(repeating: "あ", count: 10) + "…", "short previews")
+
 print("The list")
 let first = clip("same", web, days: 1, star: true)
 let again = Shelf.adding(clip("same", web), to: [clip("x", pdf), first])

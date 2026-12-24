@@ -19,7 +19,10 @@ the page's title and address, or the file's name and page number. A week later y
 | `⌘D` | Star a clip, so it's never deleted |
 | `⌘⌫` | Delete a clip |
 
-Search finds words in the text, the title, the website and the file name. The menu bar icon has
+The menu bar icon shows your latest clips too. Click one to paste it, `⌘`-click to add its source, or
+`⌥`-click for a reference.
+
+Search finds words in the text, the title, the website and the file name. The menu also has
 Pause, how long to keep clips, and Export as Markdown.
 
 ## What it can find

@@ -44,6 +44,16 @@ enum Write {
         }
     }
 
+    /// One line of it, cut at a word where possible.
+    static func short(_ text: String, _ limit: Int) -> String {
+        let line = text.prefix(limit * 4).split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard line.count > limit else { return line }
+        let cut = line.prefix(limit)
+        // Some languages have no spaces, and some words are very long, so only go back a little way.
+        if let space = cut.lastIndex(of: " "), cut.distance(from: space, to: cut.endIndex) < 15 { return cut[..<space] + "…" }
+        return cut + "…"
+    }
+
     /// "Title, https://…" or "report.pdf, p. 3".
     static func place(_ s: Source) -> String {
         var parts = [s.name]

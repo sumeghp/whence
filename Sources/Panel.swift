@@ -267,7 +267,7 @@ private struct SourceLine: View {
 }
 
 @MainActor
-private enum Icons {
+enum Icons {
     private static var kept: [String: NSImage] = [:]
     static func of(_ id: String) -> NSImage? {
         if let hit = kept[id] { return hit }
