@@ -47,14 +47,26 @@ before you use them.
 
 ## Install
 
-Needs macOS 14 or later and Apple's Command Line Tools.
+Needs macOS 14 or later, on Apple silicon or Intel.
+
+1. Download [Whence.dmg](https://github.com/sumeghp/whence/releases/latest/download/Whence.dmg), open it and drag Whence into Applications.
+2. Open Whence. It isn't notarised by Apple yet, so macOS stops it the first time. Go to
+   **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
+3. Allow **Accessibility** when macOS asks. Whence uses it to read window titles and file names, and to
+   paste for you. If macOS asks whether Whence may read what you copy from other apps, allow that too.
+
+After an update, macOS may ask for Accessibility again. If it's already on and Whence still can't
+paste, turn it off and on.
+
+## Build it yourself
+
+Needs Apple's Command Line Tools.
 
 ```sh
-./install.sh
+./install.sh   # builds and installs into ~/Applications
+./test.sh      # runs the tests
+./dmg.sh       # makes Whence.dmg for Apple silicon and Intel
 ```
-
-Allow **Accessibility** when macOS asks. Whence uses it to read window titles and file names, and to
-paste for you. If macOS asks whether Whence may read what you copy from other apps, allow that too.
 
 ## Licence
 
